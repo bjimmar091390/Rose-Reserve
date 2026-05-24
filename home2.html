@@ -1,0 +1,1775 @@
+<!DOCTYPE html><html lang="en" class="h-full"><head><meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rose Reserve Lounge</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Outfit:wght@200;300;400;500;600&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#0a0a0a',
+            onyx: '#141414',
+            smoke: '#1a1a1a',
+            ash: '#2a2a2a',
+            gold: '#c9a84c',
+            rosegold: '#b76e79',
+            emerald: '#2d5a3d',
+            burgundy: '#5c1a2a',
+            cream: '#f5efe6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { height: 100%; }
+    body { height: 100%; margin: 0; }
+
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-body { font-family: 'Outfit', sans-serif; }
+    .font-accent { font-family: 'Cormorant Garamond', serif; }
+
+    /* Smoke animation */
+    @keyframes smokeRise {
+      0% { transform: translateY(0) scale(1); opacity: 0.08; }
+      50% { transform: translateY(-120px) scale(1.5); opacity: 0.04; }
+      100% { transform: translateY(-240px) scale(2); opacity: 0; }
+    }
+    @keyframes smokeDrift {
+      0% { transform: translateX(0) translateY(0) rotate(0deg); opacity: 0.06; }
+      33% { transform: translateX(30px) translateY(-80px) rotate(120deg); opacity: 0.04; }
+      66% { transform: translateX(-20px) translateY(-160px) rotate(240deg); opacity: 0.02; }
+      100% { transform: translateX(10px) translateY(-240px) rotate(360deg); opacity: 0; }
+    }
+    .smoke-particle {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.15), transparent);
+      animation: smokeRise 6s ease-out infinite;
+      pointer-events: none;
+    }
+    .smoke-particle:nth-child(2) { animation: smokeDrift 8s ease-out infinite 1s; left: 20%; width: 60px; height: 60px; }
+    .smoke-particle:nth-child(3) { animation: smokeRise 7s ease-out infinite 2s; left: 50%; width: 100px; height: 100px; }
+    .smoke-particle:nth-child(4) { animation: smokeDrift 9s ease-out infinite 0.5s; left: 70%; width: 50px; height: 50px; }
+    .smoke-particle:nth-child(5) { animation: smokeRise 5s ease-out infinite 3s; left: 85%; width: 70px; height: 70px; }
+
+    /* Fade in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 0.8s ease forwards; }
+    .fade-up-d1 { animation-delay: 0.1s; }
+    .fade-up-d2 { animation-delay: 0.2s; }
+    .fade-up-d3 { animation-delay: 0.3s; }
+    .fade-up-d4 { animation-delay: 0.4s; }
+    .fade-up-d5 { animation-delay: 0.5s; }
+    .fade-up-d6 { animation-delay: 0.6s; }
+    .fade-up-d7 { animation-delay: 0.7s; }
+
+    /* Gold line accent */
+    .gold-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+    }
+    .gold-line-wide {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+    }
+
+    /* Scroll styling */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #c9a84c33; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c9a84c66; }
+
+    /* Page transitions */
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    /* Hover card effect */
+    .hover-card {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .hover-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.1);
+    }
+
+    /* Gold border glow */
+    .gold-border-glow {
+      border: 1px solid rgba(201,168,76,0.2);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .gold-border-glow:hover {
+      border-color: rgba(201,168,76,0.5);
+      box-shadow: 0 0 20px rgba(201,168,76,0.08);
+    }
+
+    /* Button styles */
+    .btn-gold {
+      background: linear-gradient(135deg, #c9a84c, #b8943f);
+      color: #0a0a0a;
+      transition: all 0.3s ease;
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #d4b65c, #c9a84c);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+      transform: translateY(-1px);
+    }
+    .btn-outline-gold {
+      border: 1px solid #c9a84c;
+      color: #c9a84c;
+      transition: all 0.3s ease;
+    }
+    .btn-outline-gold:hover {
+      background: rgba(201,168,76,0.1);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.15);
+    }
+
+    /* Nav link underline */
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #c9a84c;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active-link::after {
+      width: 100%;
+    }
+
+    /* Hero gradient overlay */
+    .hero-overlay {
+      background: linear-gradient(180deg,
+        rgba(10,10,10,0.3) 0%,
+        rgba(10,10,10,0.5) 40%,
+        rgba(10,10,10,0.85) 80%,
+        rgba(10,10,10,1) 100%
+      );
+    }
+
+    /* Decorative diamond */
+    .diamond {
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      background: #c9a84c;
+      display: inline-block;
+    }
+
+    /* Gallery grid hover */
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,0.7);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    /* Form inputs */
+    .form-input {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: #f5efe6;
+      transition: all 0.3s ease;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #c9a84c;
+      box-shadow: 0 0 0 2px rgba(201,168,76,0.1);
+    }
+    .form-input::placeholder {
+      color: rgba(245,239,230,0.3);
+    }
+
+    .vip-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(12px);
+    }
+
+    .vip-modal[hidden] {
+      display: none;
+    }
+
+    .vip-modal-panel {
+      width: min(100%, 720px);
+      max-height: min(92vh, 820px);
+      overflow-y: auto;
+      background: #141414;
+      border: 1px solid rgba(201, 168, 76, 0.28);
+      border-radius: 4px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Membership tier glow */
+    .tier-featured {
+      background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(183,110,121,0.08));
+      border: 1px solid rgba(201,168,76,0.4);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Subtle pulse for CTA */
+    @keyframes subtlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.3); }
+      50% { box-shadow: 0 0 20px 4px rgba(201,168,76,0.15); }
+    }
+    .pulse-gold { animation: subtlePulse 3s ease infinite; }
+
+    /* Event card date badge */
+    .date-badge {
+      background: linear-gradient(135deg, #c9a84c, #b76e79);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-charcoal text-cream font-body overflow-auto" dir="ltr" spellcheck="false" style="direction: ltr; min-height: 901px;">
+  <div id="app-wrapper" class="w-full h-full overflow-auto" style="scroll-behavior:smooth;"><!-- Navigation -->
+   <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-500" style="background:rgba(10,10,10,0.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.1);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 sm:h-20">
+      
+      <!-- Logo --> <a href="#home" onclick="navigateTo('home');return false;" class="flex items-center gap-2 sm:gap-3">
+       <div class="relative">
+        <img src="Images/transparentlogo.png" alt="Rose Reserve Logo" style="height:40px; width:auto;" onerror="if(!this.dataset.retry){this.dataset.retry='1';this.src='images/transparentlogo.png';}else if(this.dataset.retry==='1'){this.dataset.retry='2';this.src='transparentlogo.png';}else{this.style.display='none';this.nextElementSibling.hidden=false;}">
+        <span hidden class="font-display text-gold tracking-widest text-sm">ROSE RESERVE</span>
+       </div></a> 
+       <!-- Desktop Nav -->
+      <div class="hidden lg:flex items-center gap-6 xl:gap-8"><a href="#home" onclick="navigateTo('home');return false;" class="nav-link active-link text-xs tracking-widest uppercase text-cream/70 hover:text-gold" data-nav="home">Home</a> <a href="#about" onclick="navigateTo('about');return false;" class="nav-link text-xs tracking-widest uppercase text-cream/70 hover:text-gold" data-nav="about">About</a> <a href="#cigars" onclick="navigateTo('cigars');return false;" class="nav-link text-xs tracking-widest uppercase text-cream/70 hover:text-gold" data-nav="cigars">Cigars</a> <a href="#drinks" onclick="navigateTo('drinks');return false;" class="nav-link text-xs tracking-widest uppercase text-cream/70 hover:text-gold" data-nav="drinks">Drinks</a> <a href="#hookah" onclick="navigateTo('hookah');return false;" class="nav-link text-xs tracking-widest uppercase text-cream/70 hover:text-gold" data-nav="hookah">Hookah</a> <a href="#vip" onclick="navigateTo('vip');return false;" class="nav-link text-xs tracking-widest uppercase text-cream/70 hover:text-gold" data-nav="vip">VIP</a> <a href="#events" onclick="navigateTo('events');return false;" class="nav-link text-xs tracking-widest uppercase text-cream/70 hover:text-gold" data-nav="events">Events</a> <a href="#membership" onclick="navigateTo('membership');return false;" class="nav-link text-xs tracking-widest uppercase text-cream/70 hover:text-gold" data-nav="membership">Membership</a> <a href="#gallery" onclick="navigateTo('gallery');return false;" class="nav-link text-xs tracking-widest uppercase text-cream/70 hover:text-gold" data-nav="gallery">Gallery</a> <a href="#contact" onclick="navigateTo('contact');return false;" class="nav-link text-xs tracking-widest uppercase text-cream/70 hover:text-gold" data-nav="contact">Contact</a> <a href="#reservations" onclick="navigateTo('reservations');return false;" class="btn-gold px-5 py-2 text-xs tracking-widest uppercase font-medium rounded-sm">Reserve</a>
+      </div><!-- Mobile menu button --> <button onclick="toggleMobile()" class="lg:hidden text-gold p-2">  </button>
+     </div>
+    </div>
+   </nav><!-- Mobile Menu -->
+   <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-charcoal/98" style="backdrop-filter:blur(20px);">
+    <div class="flex flex-col h-full px-8 pt-6">
+     <div class="flex justify-between items-center mb-12">
+      <div class="font-display text-gold tracking-widest">
+       ROSE RESERVE
+      </div><button onclick="toggleMobile()" class="text-gold p-2"></button>
+     </div>
+     <div class="flex flex-col gap-6"><a href="#home" onclick="navigateTo('home');toggleMobile();return false;" class="font-display text-2xl text-cream/80 hover:text-gold transition-colors">Home</a> <a href="#about" onclick="navigateTo('about');toggleMobile();return false;" class="font-display text-2xl text-cream/80 hover:text-gold transition-colors">About</a> <a href="#cigars" onclick="navigateTo('cigars');toggleMobile();return false;" class="font-display text-2xl text-cream/80 hover:text-gold transition-colors">Cigars</a> <a href="#drinks" onclick="navigateTo('drinks');toggleMobile();return false;" class="font-display text-2xl text-cream/80 hover:text-gold transition-colors">Drinks</a> <a href="#hookah" onclick="navigateTo('hookah');toggleMobile();return false;" class="font-display text-2xl text-cream/80 hover:text-gold transition-colors">Hookah</a> <a href="#vip" onclick="navigateTo('vip');toggleMobile();return false;" class="font-display text-2xl text-cream/80 hover:text-gold transition-colors">VIP</a> <a href="#events" onclick="navigateTo('events');toggleMobile();return false;" class="font-display text-2xl text-cream/80 hover:text-gold transition-colors">Events</a> <a href="#membership" onclick="navigateTo('membership');toggleMobile();return false;" class="font-display text-2xl text-cream/80 hover:text-gold transition-colors">Membership</a> <a href="#gallery" onclick="navigateTo('gallery');toggleMobile();return false;" class="font-display text-2xl text-cream/80 hover:text-gold transition-colors">Gallery</a> <a href="#contact" onclick="navigateTo('contact');toggleMobile();return false;" class="font-display text-2xl text-cream/80 hover:text-gold transition-colors">Contact</a>
+      <div class="mt-4"><a href="#reservations" onclick="navigateTo('reservations');toggleMobile();return false;" class="btn-gold inline-block px-8 py-3 text-sm tracking-widest uppercase font-medium rounded-sm text-center">Reserve Now</a>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div id="vip-modal" class="vip-modal" hidden>
+    <div class="vip-modal-panel">
+     <div class="flex items-center justify-between gap-6 border-b border-gold/10 px-6 py-5">
+      <div>
+       <h2 class="font-display text-2xl text-cream">VIP Event Request</h2>
+       <p class="text-cream/35 text-xs mt-1">Submit your details and send them to Rose Reserve Lounge.</p>
+      </div>
+      <button id="vip-modal-close" type="button" class="text-gold px-3 py-2 text-xl leading-none" aria-label="Close VIP event form">&times;</button>
+     </div>
+     <form id="vip-event-form" class="space-y-5 p-6">
+      <div class="grid sm:grid-cols-2 gap-5">
+       <div><label for="vip-name" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Name</label><input type="text" id="vip-name" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+       <div><label for="vip-phone" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Phone Number</label><input type="tel" id="vip-phone" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+       <div><label for="vip-email" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Email Address</label><input type="email" id="vip-email" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+       <div><label for="vip-membership" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Membership Interest</label><select id="vip-membership" class="form-input w-full px-4 py-3 rounded-sm text-sm"><option value="Not selected">Choose a membership</option><option value="Silver Membership">Silver Membership</option><option value="Gold Membership">Gold Membership</option><option value="Platinum Membership">Platinum Membership</option></select></div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+       <div><label for="vip-date" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Date of Event</label><input type="date" id="vip-date" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+       <div><label for="vip-guests" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">How Many People</label><input type="number" id="vip-guests" min="1" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+      </div>
+      <div class="grid sm:grid-cols-1 gap-5">
+       <div><label for="vip-time" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Time</label><input type="time" id="vip-time" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+      </div>
+      <div><label for="vip-description" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Description of Event</label><textarea id="vip-description" rows="5" class="form-input w-full px-4 py-3 rounded-sm text-sm resize-none" required></textarea></div>
+      <button type="submit" class="btn-gold w-full py-4 text-xs tracking-[0.2em] uppercase font-medium rounded-sm">Send VIP Request</button>
+      <p id="vip-form-status" class="hidden text-center text-cream/45 text-xs"></p>
+     </form>
+    </div>
+   </div><!-- ==================== HOME PAGE ==================== -->
+   <section id="page-home" class="page-section active"><!-- Hero -->
+    <div class="relative w-full" style="min-height:600px;height:100%;"><!-- Background pattern -->
+     <div class="absolute inset-0" style="background:radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.06) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(183,110,121,0.04) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, rgba(45,90,61,0.03) 0%, transparent 40%), #0a0a0a;"><br></div><!-- Geometric lines -->
+     <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div style="position:absolute;top:15%;left:5%;width:200px;height:1px;background:linear-gradient(90deg,rgba(201,168,76,0.15),transparent);transform:rotate(-15deg);"><br></div>
+      <div style="position:absolute;top:25%;right:8%;width:150px;height:1px;background:linear-gradient(90deg,transparent,rgba(183,110,121,0.12));transform:rotate(20deg);"><br></div>
+      <div style="position:absolute;bottom:30%;left:10%;width:100px;height:1px;background:linear-gradient(90deg,rgba(201,168,76,0.1),transparent);transform:rotate(-5deg);"><br></div>
+     <br></div><!-- Smoke particles -->
+     <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="smoke-particle" style="left:30%;bottom:10%;"><br></div>
+      <div class="smoke-particle" style="left:20%;bottom:5%;"><br></div>
+      <div class="smoke-particle" style="left:50%;bottom:15%;"><br></div>
+      <div class="smoke-particle" style="left:70%;bottom:8%;"><br></div>
+      <div class="smoke-particle" style="left:85%;bottom:12%;"><br></div>
+     <br></div>
+     <div class="relative z-10 flex flex-col items-center justify-center text-center px-4 sm:px-6" style="min-height:600px;height:100%;padding-top:100px;padding-bottom:60px;">
+      <div class="fade-up fade-up-d1 flex items-center gap-3 mb-6">
+       <div class="gold-line"><br></div><span class="text-gold/60 text-[10px] sm:text-xs tracking-[0.4em] uppercase font-body">Established 2024</span>
+       <div class="gold-line"><br></div>
+      </div>
+      <h1 id="hero-headline" class="fade-up fade-up-d2 font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-cream leading-tight max-w-5xl mb-6">Luxury Cigar &amp; Daiquiri<br>
+       Lounge Experience</h1>
+      <p id="hero-subheadline" class="fade-up fade-up-d3 font-accent text-lg sm:text-xl md:text-2xl text-cream/50 max-w-2xl mb-4 italic font-light">Where premium cigars, handcrafted daiquiris, and elevated social culture meet.</p>
+      <div class="fade-up fade-up-d4 flex items-center gap-2 mb-10">
+       <div class="w-2 h-2 rounded-full bg-gold/30"><br></div>
+       <div class="diamond"><br></div>
+       <div class="w-2 h-2 rounded-full bg-gold/30"><br></div>
+      <br></div>
+      <div class="fade-up fade-up-d5 flex flex-col sm:flex-row gap-4"><a href="#vip-event-request" onclick="openVipModal();return false;" class="btn-gold px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-medium rounded-sm pulse-gold">Reserve VIP Seating</a> <a href="#events" onclick="navigateTo('events');return false;" class="btn-outline-gold px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-medium rounded-sm">View Events</a>
+      </div><!-- Scroll indicator -->
+      <div class="fade-up fade-up-d7 mt-auto pt-8">
+       <div class="flex flex-col items-center gap-2 text-gold/30"><span class="text-[9px] tracking-[0.3em] uppercase">Scroll</span> 
+       </div>
+      </div>
+     </div>
+    </div><!-- About Preview -->
+    <div class="relative w-full bg-onyx py-20 sm:py-28">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+       <div>
+        <div class="flex items-center gap-3 mb-4">
+         <div class="gold-line"><br></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Our Story</span>
+        </div>
+        <h2 id="about-title-home" class="font-display text-3xl sm:text-4xl text-cream mb-6 leading-snug">Welcome to<br>
+         Rose Reserve</h2>
+        <p id="about-text-home" class="text-cream/40 leading-relaxed mb-6 text-sm sm:text-base">Nestled in the heart of the city, Rose Reserve Lounge is a sanctuary for those who appreciate the finer things. Our sophisticated cigar and daiquiri lounge offers an unparalleled experience where professionals, enthusiasts, and social guests converge in an atmosphere of refined elegance.</p>
+        <p class="text-cream/30 leading-relaxed mb-8 text-sm">Every detail — from our curated cigar collection to our handcrafted cocktails — has been designed to elevate your evening into something extraordinary.</p><a href="#about" onclick="navigateTo('about');return false;" class="inline-flex items-center gap-2 text-gold text-xs tracking-widest uppercase hover:gap-3 transition-all"> Discover Our Story  </a>
+       </div>
+       <div class="relative">
+        <div class="aspect-[4/5] rounded-sm overflow-hidden gold-border-glow" style="background:linear-gradient(135deg, rgba(201,168,76,0.08), rgba(45,90,61,0.06), rgba(92,26,42,0.05));;">
+         <div class="w-full h-full flex flex-col items-center justify-center p-8 text-center">
+          <svg width="80" height="80" viewBox="0 0 80 80" class="mb-6 opacity-40"><rect x="35" y="10" width="10" height="45" rx="4" fill="#c9a84c" opacity="0.6"></rect> <rect x="37" y="55" width="6" height="3" rx="1" fill="#b76e79"></rect> <ellipse cx="40" cy="12" rx="6" ry="3" fill="none" stroke="#c9a84c" stroke-width="0.5" opacity="0.4"></ellipse> <path d="M38 8 Q40 2 42 8" fill="none" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"></path> <path d="M36 5 Q40 -2 44 5" fill="none" stroke="#c9a84c" stroke-width="0.4" opacity="0.2"></path>
+          </svg>
+          <div class="font-display text-gold/30 text-lg italic">
+           The Art of Leisure
+          </div>
+          <div class="gold-line-wide mx-auto mt-4"><br></div>
+         </div>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-24 h-24 border border-gold/10 rounded-sm"><br></div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Experience Highlights -->
+    <div class="relative w-full py-20 sm:py-28 bg-charcoal">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="flex items-center justify-center gap-3 mb-4">
+       <div class="gold-line"><br></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">The Experience</span>
+       <div class="gold-line"><br></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl text-cream mb-16">Curated for Distinction</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+       <div class="hover-card gold-border-glow rounded-sm p-6 sm:p-8 flex flex-col items-center text-center bg-onyx/50">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4" style="background:rgba(201,168,76,0.1);">
+         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5">
+          <rect x="9" y="4" width="6" height="16" rx="2"></rect><path d="M9 14h6"></path>
+         </svg>
+        </div>
+        <h3 class="font-display text-cream text-sm mb-2">Premium Cigars</h3>
+        <p class="text-cream/30 text-xs leading-relaxed">World-class selections from renowned origins</p>
+       </div>
+       <div class="hover-card gold-border-glow rounded-sm p-6 sm:p-8 flex flex-col items-center text-center bg-onyx/50">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4" style="background:rgba(183,110,121,0.1);">
+         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b76e79" stroke-width="1.5">
+          <path d="M8 21h8M12 21V11M7 8l5 3 5-3M6 5l6 3 6-3"></path>
+         </svg>
+        </div>
+        <h3 class="font-display text-cream text-sm mb-2">Signature Daiquiris</h3>
+        <p class="text-cream/30 text-xs leading-relaxed">Handcrafted cocktails by master mixologists</p>
+       </div>
+       <div class="hover-card gold-border-glow rounded-sm p-6 sm:p-8 flex flex-col items-center text-center bg-onyx/50">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4" style="background:rgba(201,168,76,0.1);">
+        <br></div>
+        <h3 class="font-display text-cream text-sm mb-2">VIP Lounges</h3>
+        <p class="text-cream/30 text-xs leading-relaxed">Exclusive private seating experiences</p>
+       </div>
+       <div class="hover-card gold-border-glow rounded-sm p-6 sm:p-8 flex flex-col items-center text-center bg-onyx/50">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4" style="background:rgba(45,90,61,0.15);">
+        <br></div>
+        <h3 class="font-display text-cream text-sm mb-2">Networking</h3>
+        <p class="text-cream/30 text-xs leading-relaxed">Connect with professionals &amp; tastemakers</p>
+       </div>
+       <div class="hover-card gold-border-glow rounded-sm p-6 sm:p-8 flex flex-col items-center text-center bg-onyx/50">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4" style="background:rgba(92,26,42,0.15);">
+        <br></div>
+        <h3 class="font-display text-cream text-sm mb-2">Nightlife</h3>
+        <p class="text-cream/30 text-xs leading-relaxed">Upscale entertainment &amp; live performances</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- VIP Preview -->
+    <div class="relative w-full py-20 sm:py-28" style="background:linear-gradient(180deg, #141414, #0a0a0a);">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative rounded-sm overflow-hidden" style="background:linear-gradient(135deg, rgba(201,168,76,0.05), rgba(92,26,42,0.08));">
+       <div class="absolute inset-0 border border-gold/10 rounded-sm"><br></div>
+       <div class="relative p-8 sm:p-12 md:p-16 text-center"><span class="text-gold/60 text-[10px] tracking-[0.4em] uppercase block mb-4">Exclusive</span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl text-cream mb-4">The VIP Experience</h2>
+        <div class="gold-line-wide mx-auto mb-6"><br></div>
+        <p class="font-accent text-cream/40 text-lg sm:text-xl italic max-w-2xl mx-auto mb-8">Elevate your evening with private lounge seating, bottle service, and an atmosphere designed for celebrations, business, and unforgettable moments.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="#vip" onclick="navigateTo('vip');return false;" class="btn-gold px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-medium rounded-sm">Explore VIP</a> <a href="#reservations" onclick="navigateTo('reservations');return false;" class="btn-outline-gold px-8 py-3.5 text-xs tracking-[0.2em] uppercase font-medium rounded-sm">Book a Table</a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Events Preview -->
+    <div class="relative w-full py-20 sm:py-28 bg-onyx">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-center gap-3 mb-4">
+       <div class="gold-line"><br></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">What's Happening</span>
+       <div class="gold-line"><br></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl text-cream mb-12 text-center">Upcoming Events</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+       <div class="hover-card gold-border-glow rounded-sm bg-smoke/50 overflow-hidden">
+        <div class="p-1.5">
+         <div class="aspect-[16/10] rounded-sm flex items-center justify-center" style="background:linear-gradient(135deg, rgba(92,26,42,0.2), rgba(201,168,76,0.1));">
+         <br></div>
+        <br></div>
+        <div class="p-5">
+         <div class="flex items-center gap-2 mb-2"><span class="date-badge text-charcoal text-[10px] font-medium px-2 py-0.5 rounded-sm tracking-wider">SAT</span> <span class="text-cream/30 text-xs">May 23, 2026</span>
+         </div>
+         <h3 class="font-display text-cream text-base mb-1">Grand Opening</h3>
+         <p class="text-cream/30 text-xs">Celebrate opening night with premium cigars, daiquiris, and curated cocktails. 8 PM — Late.</p>
+        </div>
+       </div>
+       <div class="hover-card gold-border-glow rounded-sm bg-smoke/50 overflow-hidden">
+        <div class="p-1.5">
+         <div class="aspect-[16/10] rounded-sm flex items-center justify-center" style="background:linear-gradient(135deg, rgba(45,90,61,0.15), rgba(201,168,76,0.1));">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1.5">
+           <rect x="9" y="4" width="6" height="16" rx="2"></rect><path d="M9 14h6"></path>
+          </svg>
+         </div>
+        </div>
+        <div class="p-5">
+         <div class="flex items-center gap-2 mb-2"><span class="date-badge text-charcoal text-[10px] font-medium px-2 py-0.5 rounded-sm tracking-wider">SAT</span> <span class="text-cream/30 text-xs">Jan 25, 2025</span>
+         </div>
+         <h3 class="font-display text-cream text-base mb-1">Master Cigar Tasting</h3>
+         <p class="text-cream/30 text-xs">Explore rare selections guided by our cigar sommelier. Limited seats.</p>
+        </div>
+       </div>
+       <div class="hover-card gold-border-glow rounded-sm bg-smoke/50 overflow-hidden">
+        <div class="p-1.5">
+         <div class="aspect-[16/10] rounded-sm flex items-center justify-center" style="background:linear-gradient(135deg, rgba(183,110,121,0.15), rgba(201,168,76,0.1));"><em data-lucide="disc" class="w-8 h-8 text-rosegold/30"></em>
+         <br></div>
+        <br></div>
+        <div class="p-5">
+         <div class="flex items-center gap-2 mb-2"><span class="date-badge text-charcoal text-[10px] font-medium px-2 py-0.5 rounded-sm tracking-wider">THU</span> <span class="text-cream/30 text-xs">Jan 30, 2025</span>
+         </div>
+         <h3 class="font-display text-cream text-base mb-1">DJ Night &amp; Networking</h3>
+         <p class="text-cream/30 text-xs">Curated beats, flowing cocktails, and power networking. 9 PM start.</p>
+        </div>
+       </div>
+      </div>
+      <div class="text-center mt-10"><a href="#events" onclick="navigateTo('events');return false;" class="inline-flex items-center gap-2 text-gold text-xs tracking-widest uppercase hover:gap-3 transition-all"> View All Events <em data-lucide="arrow-right" class="w-4 h-4"></em> </a>
+      </div>
+     </div>
+    </div><!-- Membership Preview -->
+    <div class="relative w-full py-20 sm:py-28 bg-charcoal">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="flex items-center justify-center gap-3 mb-4">
+       <div class="gold-line"><br></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Exclusive Access</span>
+       <div class="gold-line"><br></div>
+      </div>
+      <h2 id="membership-title-home" class="font-display text-3xl sm:text-4xl text-cream mb-4">The Rose Reserve Club</h2>
+      <p class="font-accent text-cream/40 text-lg italic max-w-xl mx-auto mb-10">Join an exclusive circle of connoisseurs. Priority reservations, members-only events, and elevated perks await.</p>
+      <div class="grid sm:grid-cols-3 gap-4 mb-10">
+       <div class="gold-border-glow rounded-sm p-6 bg-onyx/50"><i data-lucide="calendar" class="w-5 h-5 text-gold mx-auto mb-3"></i>
+        <div class="font-display text-cream text-sm mb-1">
+         Priority Access
+        </div>
+        <div class="text-cream/30 text-xs">
+         First-in-line reservations &amp; VIP events
+        </div>
+       </div>
+       <div class="gold-border-glow rounded-sm p-6 bg-onyx/50"><i data-lucide="gift" class="w-5 h-5 text-rosegold mx-auto mb-3"></i>
+        <div class="font-display text-cream text-sm mb-1">
+         Member Perks
+        </div>
+        <div class="text-cream/30 text-xs">
+         Complimentary tastings &amp; birthday specials
+        </div>
+       </div>
+       <div class="gold-border-glow rounded-sm p-6 bg-onyx/50"><i data-lucide="star" class="w-5 h-5 text-gold mx-auto mb-3"></i>
+        <div class="font-display text-cream text-sm mb-1">
+         Exclusive Events
+        </div>
+        <div class="text-cream/30 text-xs">
+         Private gatherings &amp; networking socials
+        </div>
+       </div>
+      </div><a href="#membership" onclick="navigateTo('membership');return false;" class="btn-gold px-10 py-3.5 text-xs tracking-[0.2em] uppercase font-medium rounded-sm">Join the Club</a>
+     </div>
+    </div><!-- Social / Instagram Preview -->
+    <div class="relative w-full py-20 sm:py-28 bg-onyx">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="flex items-center justify-center gap-3 mb-4">
+       <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Follow the Experience</span>
+       <div class="gold-line"></div>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl text-cream mb-2">@RoseReserveLounge</h2>
+      <p class="text-cream/30 text-sm mb-10">Share your moments with #RoseReserve</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+       <div class="gallery-item aspect-square rounded-sm" style="background:linear-gradient(135deg, rgba(201,168,76,0.12), rgba(92,26,42,0.08));">
+        <div class="w-full h-full flex items-center justify-center">
+         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(201,168,76,0.25)" stroke-width="1">
+          <rect x="9" y="4" width="6" height="16" rx="2"></rect><path d="M9 14h6"></path>
+         </svg>
+        </div>
+        <div class="gallery-overlay rounded-sm">
+         <i data-lucide="instagram" class="w-6 h-6 text-gold"></i>
+        </div>
+       </div>
+       <div class="gallery-item aspect-square rounded-sm" style="background:linear-gradient(135deg, rgba(183,110,121,0.12), rgba(201,168,76,0.06));">
+        <div class="w-full h-full flex items-center justify-center">
+         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="rgba(183,110,121,0.25)" stroke-width="1">
+          <path d="M8 21h8M12 21V11M7 8l5 3 5-3"></path>
+         </svg>
+        </div>
+        <div class="gallery-overlay rounded-sm">
+         <i data-lucide="instagram" class="w-6 h-6 text-gold"></i>
+        </div>
+       </div>
+       <div class="gallery-item aspect-square rounded-sm" style="background:linear-gradient(135deg, rgba(45,90,61,0.12), rgba(201,168,76,0.06));">
+        <div class="w-full h-full flex items-center justify-center"><i data-lucide="users" class="w-8 h-8 text-emerald/20"></i>
+        </div>
+        <div class="gallery-overlay rounded-sm">
+         <i data-lucide="instagram" class="w-6 h-6 text-gold"></i>
+        </div>
+       </div>
+       <div class="gallery-item aspect-square rounded-sm" style="background:linear-gradient(135deg, rgba(201,168,76,0.08), rgba(183,110,121,0.1));">
+        <div class="w-full h-full flex items-center justify-center"><i data-lucide="music" class="w-8 h-8 text-gold/20"></i>
+        </div>
+        <div class="gallery-overlay rounded-sm">
+         <i data-lucide="instagram" class="w-6 h-6 text-gold"></i>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ==================== ABOUT PAGE ==================== -->
+   <section id="page-about" class="page-section">
+    <div class="pt-24 sm:pt-32 pb-20 sm:pb-28">
+     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Our Story</span>
+        <div class="gold-line"></div>
+       </div>
+       <h1 class="font-display text-4xl sm:text-5xl text-cream mb-6">About Rose Reserve</h1>
+       <div class="gold-line-wide mx-auto"></div>
+      </div>
+      <div class="space-y-8 text-cream/50 leading-relaxed">
+       <p class="text-base sm:text-lg">Rose Reserve Lounge was born from a singular vision: to create a destination where the art of leisure meets modern sophistication. Founded in 2024, our lounge represents a new chapter in upscale social culture — a space where premium cigars, handcrafted daiquiris, and meaningful connections intertwine.</p>
+       <p>Every element of Rose Reserve has been meticulously curated. From the warm amber glow of our interior lighting to the carefully sourced tobacco leaves in our cigar collection, we believe that true luxury lies in the details. Our master mixologists craft each daiquiri with precision, using only the finest spirits and freshest ingredients.</p>
+       <div class="grid sm:grid-cols-2 gap-6 my-12">
+        <div class="gold-border-glow rounded-sm p-8 bg-onyx/50 text-center">
+         <div class="font-display text-4xl text-gold mb-2">
+          50+
+         </div>
+         <div class="text-cream/40 text-sm">
+          Premium Cigar Selections
+         </div>
+        </div>
+        <div class="gold-border-glow rounded-sm p-8 bg-onyx/50 text-center">
+         <div class="font-display text-4xl text-rosegold mb-2">
+          25+
+         </div>
+         <div class="text-cream/40 text-sm">
+          Signature Cocktails
+         </div>
+        </div>
+       </div>
+       <p>More than a lounge, Rose Reserve is a lifestyle. We cater to professionals seeking a refined after-hours retreat, cigar enthusiasts exploring rare finds, and social guests looking for an extraordinary night out. Our VIP sections offer intimate settings for celebrations, business discussions, and private gatherings.</p>
+       <p>We invite you to experience the Rose Reserve difference — where every visit is an occasion, and every guest is treated like royalty.</p>
+      </div>
+      <div class="text-center mt-12"><a href="#reservations" onclick="navigateTo('reservations');return false;" class="btn-gold px-10 py-3.5 text-xs tracking-[0.2em] uppercase font-medium rounded-sm">Reserve Your Experience</a>
+      </div>
+     </div>
+    </div>
+   </section><!-- ==================== CIGARS PAGE ==================== -->
+   <section id="page-cigars" class="page-section">
+    <div class="pt-24 sm:pt-32 pb-20 sm:pb-28">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">The Collection</span>
+        <div class="gold-line"></div>
+       </div>
+       <h1 class="font-display text-4xl sm:text-5xl text-cream mb-4">Cigar Menu</h1>
+       <p class="font-accent text-cream/40 text-lg italic">Curated from the world's finest tobacco regions</p>
+      </div>
+      <div class="space-y-4"><!-- Cigar Item -->
+       <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2">
+           <h3 class="font-display text-cream text-lg">Arturo Fuente OpusX</h3><span class="text-[9px] tracking-widest uppercase text-gold/50 border border-gold/20 px-2 py-0.5 rounded-sm">Rare</span>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs text-cream/30"><span><span class="text-gold/60">Origin:</span> Dominican Republic</span> <span><span class="text-gold/60">Flavor:</span> Cedar, Leather, Spice</span> <span><span class="text-gold/60">Strength:</span> ●●●●○</span>
+          </div>
+         </div>
+         <div class="font-display text-gold text-xl">
+          $45
+         </div>
+        </div>
+       </div>
+       <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2">
+           <h3 class="font-display text-cream text-lg">Padrón 1964 Anniversary</h3><span class="text-[9px] tracking-widest uppercase text-rosegold/50 border border-rosegold/20 px-2 py-0.5 rounded-sm">Premium</span>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs text-cream/30"><span><span class="text-gold/60">Origin:</span> Nicaragua</span> <span><span class="text-gold/60">Flavor:</span> Cocoa, Coffee, Earth</span> <span><span class="text-gold/60">Strength:</span> ●●●○○</span>
+          </div>
+         </div>
+         <div class="font-display text-gold text-xl">
+          $38
+         </div>
+        </div>
+       </div>
+       <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2">
+           <h3 class="font-display text-cream text-lg">Cohiba Behike 56</h3><span class="text-[9px] tracking-widest uppercase text-gold/50 border border-gold/20 px-2 py-0.5 rounded-sm">Ultra Rare</span>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs text-cream/30"><span><span class="text-gold/60">Origin:</span> Cuba</span> <span><span class="text-gold/60">Flavor:</span> Honey, Almond, Cream</span> <span><span class="text-gold/60">Strength:</span> ●●●●●</span>
+          </div>
+         </div>
+         <div class="font-display text-gold text-xl">
+          $85
+         </div>
+        </div>
+       </div>
+       <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2">
+           <h3 class="font-display text-cream text-lg">Davidoff Winston Churchill</h3>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs text-cream/30"><span><span class="text-gold/60">Origin:</span> Dominican Republic</span> <span><span class="text-gold/60">Flavor:</span> Pepper, Wood, Cream</span> <span><span class="text-gold/60">Strength:</span> ●●○○○</span>
+          </div>
+         </div>
+         <div class="font-display text-gold text-xl">
+          $32
+         </div>
+        </div>
+       </div>
+       <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2">
+           <h3 class="font-display text-cream text-lg">My Father Le Bijou 1922</h3>
+          </div>
+          <div class="flex flex-wrap gap-4 text-xs text-cream/30"><span><span class="text-gold/60">Origin:</span> Nicaragua</span> <span><span class="text-gold/60">Flavor:</span> Dark Chocolate, Espresso, Nutmeg</span> <span><span class="text-gold/60">Strength:</span> ●●●●○</span>
+          </div>
+         </div>
+         <div class="font-display text-gold text-xl">
+          $28
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="text-center mt-12 text-cream/30 text-sm">
+       <p>Ask our cigar sommelier for personalized recommendations.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- ==================== DRINKS PAGE ==================== -->
+   <section id="page-drinks" class="page-section">
+    <div class="pt-24 sm:pt-32 pb-20 sm:pb-28">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Sip Slow. Stay Luxe.</span>
+        <div class="gold-line"></div>
+       </div>
+       <h1 class="font-display text-4xl sm:text-5xl text-cream mb-4">Wine &amp; Slushies Menu</h1>
+       <p class="font-accent text-cream/40 text-lg italic">Wine · Slushies · Signature Cocktails</p>
+      </div>
+      <div class="relative rounded-sm mb-16 overflow-hidden" style="background:linear-gradient(135deg,rgba(183,110,121,0.12),rgba(201,168,76,0.08));border:1px solid rgba(201,168,76,0.2);">
+       <div class="px-8 py-6 text-center">
+        <p class="font-accent text-2xl sm:text-3xl text-rosegold italic">Sweet. Smooth. Unforgettable.</p>
+       </div>
+      </div>
+      <!-- Frozen Wine Slushies -->
+      <div class="mb-16">
+       <h2 class="font-display text-2xl text-gold mb-2 flex items-center gap-3"><div class="diamond"></div> Frozen Wine Slushies</h2>
+       <p class="text-cream/30 text-xs tracking-widest uppercase mb-8">House-crafted frozen wine blends</p>
+       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 relative overflow-hidden">
+         <div class="absolute top-0 right-0 w-16 h-16 rounded-bl-full" style="background:radial-gradient(circle,rgba(183,110,121,0.15),transparent)"></div>
+         <div class="flex justify-between items-start mb-2"><h3 class="font-display text-cream text-base">Blush Reserve</h3><span class="font-display text-gold text-lg">$11</span></div>
+         <div class="gold-line mb-3"></div>
+         <p class="text-cream/40 text-xs leading-relaxed">Rosé · Strawberry · Citrus</p>
+         <div class="mt-3 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rosegold/40"></span><span class="text-[9px] text-cream/20 tracking-widest uppercase">Frozen</span></div>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 relative overflow-hidden">
+         <div class="absolute top-0 right-0 w-16 h-16 rounded-bl-full" style="background:radial-gradient(circle,rgba(201,168,76,0.12),transparent)"></div>
+         <div class="flex justify-between items-start mb-2"><h3 class="font-display text-cream text-base">Golden Peach Pour</h3><span class="font-display text-gold text-lg">$11</span></div>
+         <div class="gold-line mb-3"></div>
+         <p class="text-cream/40 text-xs leading-relaxed">Moscato · Peach</p>
+         <div class="mt-3 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-gold/40"></span><span class="text-[9px] text-cream/20 tracking-widest uppercase">Frozen</span></div>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 relative overflow-hidden">
+         <div class="absolute top-0 right-0 w-16 h-16 rounded-bl-full" style="background:radial-gradient(circle,rgba(45,90,61,0.12),transparent)"></div>
+         <div class="flex justify-between items-start mb-2"><h3 class="font-display text-cream text-base">Tropical Reserve</h3><span class="font-display text-gold text-lg">$12</span></div>
+         <div class="gold-line mb-3"></div>
+         <p class="text-cream/40 text-xs leading-relaxed">Pinot Grigio · Pineapple · Coconut</p>
+         <div class="mt-3 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald/40"></span><span class="text-[9px] text-cream/20 tracking-widest uppercase">Frozen</span></div>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 relative overflow-hidden">
+         <div class="absolute top-0 right-0 w-16 h-16 rounded-bl-full" style="background:radial-gradient(circle,rgba(92,26,42,0.15),transparent)"></div>
+         <div class="flex justify-between items-start mb-2"><h3 class="font-display text-cream text-base">Velvet Noir Freeze</h3><span class="font-display text-gold text-lg">$12</span></div>
+         <div class="gold-line mb-3"></div>
+         <p class="text-cream/40 text-xs leading-relaxed">Cabernet · Mixed Berries · Sweet Citrus</p>
+         <div class="mt-3 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-burgundy/60"></span><span class="text-[9px] text-cream/20 tracking-widest uppercase">Frozen</span></div>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 relative overflow-hidden">
+         <div class="absolute top-0 right-0 w-16 h-16 rounded-bl-full" style="background:radial-gradient(circle,rgba(45,90,61,0.15),transparent)"></div>
+         <div class="flex justify-between items-start mb-2"><h3 class="font-display text-cream text-base">Watermelon Rosé Chill</h3><span class="font-display text-gold text-lg">$11</span></div>
+         <div class="gold-line mb-3"></div>
+         <p class="text-cream/40 text-xs leading-relaxed">Rosé · Watermelon · Mint</p>
+         <div class="mt-3 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rosegold/30"></span><span class="text-[9px] text-cream/20 tracking-widest uppercase">Frozen</span></div>
+        </div>
+       </div>
+      </div>
+      <!-- Sweet Wine Slushies -->
+      <div class="mb-16">
+       <h2 class="font-display text-2xl text-rosegold mb-2 flex items-center gap-3"><div class="diamond" style="background:#b76e79;"></div> Sweet Wine Slushies</h2>
+       <p class="text-cream/30 text-xs tracking-widest uppercase mb-8">Sweeter blends for those who love dessert in a glass</p>
+       <div class="space-y-3">
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-5 sm:p-6">
+         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-4"><div class="w-8 h-8 rounded-full flex-shrink-0" style="background:radial-gradient(circle,rgba(183,110,121,0.3),rgba(183,110,121,0.05));"></div><div><div class="font-display text-cream text-sm mb-0.5">Blush Candy Freeze</div><div class="text-cream/30 text-xs">Sweet Rosé · Strawberry · Grenadine</div></div></div>
+          <span class="font-display text-gold text-lg flex-shrink-0">$12</span>
+         </div>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-5 sm:p-6">
+         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-4"><div class="w-8 h-8 rounded-full flex-shrink-0" style="background:radial-gradient(circle,rgba(201,168,76,0.25),rgba(201,168,76,0.05));"></div><div><div class="font-display text-cream text-sm mb-0.5">Peach Paradise Slush</div><div class="text-cream/30 text-xs">Moscato · Peach · Vanilla</div></div></div>
+          <span class="font-display text-gold text-lg flex-shrink-0">$12</span>
+         </div>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-5 sm:p-6">
+         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-4"><div class="w-8 h-8 rounded-full flex-shrink-0" style="background:radial-gradient(circle,rgba(45,90,61,0.3),rgba(45,90,61,0.05));"></div><div><div class="font-display text-cream text-sm mb-0.5">Tropical Sweet Escape</div><div class="text-cream/30 text-xs">Pineapple Blend · Coconut</div></div></div>
+          <span class="font-display text-gold text-lg flex-shrink-0">$13</span>
+         </div>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-5 sm:p-6">
+         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-4"><div class="w-8 h-8 rounded-full flex-shrink-0" style="background:radial-gradient(circle,rgba(92,26,42,0.35),rgba(92,26,42,0.05));"></div><div><div class="font-display text-cream text-sm mb-0.5">Velvet Berry Bliss</div><div class="text-cream/30 text-xs">Cabernet · Berries · Sweet Citrus</div></div></div>
+          <span class="font-display text-gold text-lg flex-shrink-0">$13</span>
+         </div>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-5 sm:p-6">
+         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-4"><div class="w-8 h-8 rounded-full flex-shrink-0" style="background:radial-gradient(circle,rgba(201,168,76,0.2),rgba(183,110,121,0.1));"></div><div><div class="font-display text-cream text-sm mb-0.5">Mango Sunset Slush</div><div class="text-cream/30 text-xs">Moscato · Mango · Orange</div></div></div>
+          <span class="font-display text-gold text-lg flex-shrink-0">$13</span>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Signature Wine Cocktails -->
+      <div class="mb-16">
+       <h2 class="font-display text-2xl text-gold mb-2 flex items-center gap-3"><div class="diamond"></div> Signature Wine Cocktails</h2>
+       <p class="text-cream/30 text-xs tracking-widest uppercase mb-8">Handcrafted with precision and passion</p>
+       <div class="grid sm:grid-cols-2 gap-4">
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6">
+         <div class="flex justify-between items-start mb-2"><h3 class="font-display text-cream text-base">Rose Reserve Sangria</h3><span class="font-display text-gold">$13</span></div>
+         <div class="gold-line mb-3"></div>
+         <p class="text-cream/30 text-xs leading-relaxed">Our signature sangria — rich, fruity, and unforgettable.</p>
+         <span class="inline-block mt-3 text-[9px] tracking-widest uppercase text-rosegold/60 border border-rosegold/20 px-2 py-0.5 rounded-sm">Signature</span>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6">
+         <div class="flex justify-between items-start mb-2"><h3 class="font-display text-cream text-base">White Peach Spritz</h3><span class="font-display text-gold">$12</span></div>
+         <div class="gold-line mb-3"></div>
+         <p class="text-cream/30 text-xs leading-relaxed">Light, effervescent, and perfectly peachy.</p>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6">
+         <div class="flex justify-between items-start mb-2"><h3 class="font-display text-cream text-base">Blackberry Red Sangria</h3><span class="font-display text-gold">$13</span></div>
+         <div class="gold-line mb-3"></div>
+         <p class="text-cream/30 text-xs leading-relaxed">Bold red wine with blackberry depth and sweet citrus finish.</p>
+        </div>
+        <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6">
+         <div class="flex justify-between items-start mb-2"><h3 class="font-display text-cream text-base">Golden Hour Spritz</h3><span class="font-display text-gold">$12</span></div>
+         <div class="gold-line mb-3"></div>
+         <p class="text-cream/30 text-xs leading-relaxed">Golden, crisp, and glowing — the perfect evening pour.</p>
+         <span class="inline-block mt-3 text-[9px] tracking-widest uppercase text-gold/60 border border-gold/20 px-2 py-0.5 rounded-sm">Fan Favourite</span>
+        </div>
+       </div>
+      </div>
+      <!-- Wine Selection -->
+      <div class="mb-16">
+       <h2 class="font-display text-2xl text-rosegold mb-2 flex items-center gap-3"><div class="diamond" style="background:#b76e79;"></div> Wine Selection</h2>
+       <p class="text-cream/30 text-xs tracking-widest uppercase mb-8">Glass $9–$11 &nbsp;|&nbsp; Bottle $28–$48</p>
+       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="gold-border-glow rounded-sm bg-onyx/50 p-5 text-center hover-card"><div class="w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(183,110,121,0.15);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b76e79" stroke-width="1.5"><path d="M8 21h8M12 21V11M7 8l5 3 5-3M6 5l6 3 6-3"></path></svg></div><div class="font-display text-cream text-sm mb-1">Rosé</div><div class="text-cream/30 text-xs">Light &amp; Crisp</div></div>
+        <div class="gold-border-glow rounded-sm bg-onyx/50 p-5 text-center hover-card"><div class="w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(201,168,76,0.12);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="1.5"><path d="M8 21h8M12 21V11M7 8l5 3 5-3M6 5l6 3 6-3"></path></svg></div><div class="font-display text-cream text-sm mb-1">Moscato</div><div class="text-cream/30 text-xs">Sweet &amp; Smooth</div></div>
+        <div class="gold-border-glow rounded-sm bg-onyx/50 p-5 text-center hover-card"><div class="w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(45,90,61,0.12);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4a9a6a" stroke-width="1.5"><path d="M8 21h8M12 21V11M7 8l5 3 5-3M6 5l6 3 6-3"></path></svg></div><div class="font-display text-cream text-sm mb-1">Pinot Grigio</div><div class="text-cream/30 text-xs">Clean &amp; Bright</div></div>
+        <div class="gold-border-glow rounded-sm bg-onyx/50 p-5 text-center hover-card"><div class="w-10 h-10 rounded-full mx-auto mb-3 flex items-center justify-center" style="background:rgba(92,26,42,0.2);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a3a52" stroke-width="1.5"><path d="M8 21h8M12 21V11M7 8l5 3 5-3M6 5l6 3 6-3"></path></svg></div><div class="font-display text-cream text-sm mb-1">Cabernet</div><div class="text-cream/30 text-xs">Bold &amp; Rich</div></div>
+       </div>
+      </div>
+      <!-- Add-Ons -->
+      <div class="gold-border-glow rounded-sm p-6 sm:p-8" style="background:linear-gradient(135deg,rgba(201,168,76,0.04),rgba(183,110,121,0.04));">
+       <h2 class="font-display text-xl text-gold mb-6 text-center flex items-center justify-center gap-3"><div class="diamond"></div> Drink Add-Ons <div class="diamond"></div></h2>
+       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+        <div><div class="font-display text-cream text-sm mb-1">Candy Rim</div><div class="font-display text-gold text-lg">+$2</div></div>
+        <div><div class="font-display text-cream text-sm mb-1">Fruit Infusion</div><div class="font-display text-gold text-lg">+$2</div></div>
+        <div><div class="font-display text-cream text-sm mb-1">Double Pour</div><div class="font-display text-gold text-lg">+$5</div></div>
+        <div><div class="font-display text-cream text-sm mb-1">Souvenir Cup</div><div class="font-display text-gold text-lg">+$3</div></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- ==================== HOOKAH PAGE ==================== -->
+   <section id="page-hookah" class="page-section">
+    <div class="pt-24 sm:pt-32 pb-20 sm:pb-28">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">The Experience</span>
+        <div class="gold-line"></div>
+       </div>
+       <h1 class="font-display text-4xl sm:text-5xl text-cream mb-4">Hookah Experience</h1>
+       <p class="font-accent text-cream/40 text-lg italic">Premium hookah curated for the elevated guest</p>
+      </div>
+      <!-- Tiers -->
+      <div class="grid md:grid-cols-3 gap-6 mb-12 items-stretch">
+       <div class="gold-border-glow rounded-sm bg-onyx/50 p-8 flex flex-col text-center hover-card">
+        <div class="mb-6">
+         <div class="text-cream/40 text-[10px] tracking-[0.3em] uppercase mb-2">Classic Flavors</div>
+         <div class="font-display text-4xl text-cream">$30</div>
+        </div>
+        <div class="gold-line-wide mx-auto mb-6"></div>
+        <ul class="space-y-2 text-cream/40 text-sm flex-1 list-none">
+         <li>Mint</li>
+         <li>Blueberry</li>
+         <li>Strawberry</li>
+         <li>Grape</li>
+        </ul>
+       </div>
+       <div class="tier-featured rounded-sm p-8 flex flex-col text-center relative hover-card">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gold text-charcoal text-[9px] tracking-widest uppercase font-medium px-4 py-1 rounded-sm">Popular</div>
+        <div class="mb-6">
+         <div class="text-gold text-[10px] tracking-[0.3em] uppercase mb-2">Premium Blends</div>
+         <div class="font-display text-4xl text-cream">$35</div>
+        </div>
+        <div class="gold-line-wide mx-auto mb-6"></div>
+        <ul class="space-y-2 text-cream/40 text-sm flex-1 list-none">
+         <li>Peach Mango</li>
+         <li>Berry Mix</li>
+         <li>Tropical Punch</li>
+         <li>Watermelon Mint</li>
+        </ul>
+       </div>
+       <div class="gold-border-glow rounded-sm bg-onyx/50 p-8 flex flex-col text-center hover-card">
+        <div class="mb-6">
+         <div class="text-rosegold text-[10px] tracking-[0.3em] uppercase mb-2">Reserve Luxury</div>
+         <div class="font-display text-4xl text-cream">$45</div>
+        </div>
+        <div class="gold-line-wide mx-auto mb-6"></div>
+        <ul class="space-y-2 text-cream/40 text-sm flex-1 list-none">
+         <li>Double Apple</li>
+         <li>Rose Mint</li>
+         <li>Blue Mist</li>
+         <li>Custom Mix</li>
+        </ul>
+       </div>
+      </div>
+      <div class="gold-border-glow rounded-sm p-8 sm:p-12 text-center" style="background:linear-gradient(135deg, rgba(201,168,76,0.03), rgba(92,26,42,0.04));">
+       <h3 class="font-display text-2xl text-cream mb-3">Hookah Service Add-Ons</h3>
+       <p class="text-cream/40 text-sm max-w-xl mx-auto mb-6">Upgrade your session with fresh fruit heads, ice hoses, and private group service.</p>
+       <div class="grid sm:grid-cols-3 gap-4 text-center">
+        <div class="bg-smoke/40 rounded-sm p-4"><div class="text-gold font-display text-lg">+$10</div><div class="text-cream/40 text-xs">Fruit Head</div></div>
+        <div class="bg-smoke/40 rounded-sm p-4"><div class="text-gold font-display text-lg">+$5</div><div class="text-cream/40 text-xs">Ice Hose</div></div>
+        <div class="bg-smoke/40 rounded-sm p-4"><div class="text-gold font-display text-lg">Ask</div><div class="text-cream/40 text-xs">Group Service</div></div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="page-vip" class="page-section">
+    <div class="pt-24 sm:pt-32 pb-20 sm:pb-28">
+     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Elevated Luxury</span>
+        <div class="gold-line"></div>
+       </div>
+       <h1 class="font-display text-4xl sm:text-5xl text-cream mb-4">The VIP Lounge</h1>
+       <p class="font-accent text-cream/40 text-lg italic max-w-2xl mx-auto">An exclusive sanctuary designed for those who demand the extraordinary.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-6 mb-16">
+       <div class="tier-featured rounded-sm p-8"><i data-lucide="crown" class="w-6 h-6 text-gold mb-4"></i>
+        <h3 class="font-display text-cream text-xl mb-3">Private Lounge Suites</h3>
+        <p class="text-cream/40 text-sm leading-relaxed mb-4">Intimate spaces with plush seating, personal humidors, and dedicated service for groups of 4–12 guests.</p>
+        <ul class="space-y-2 text-cream/30 text-xs">
+         <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-gold"></i> Personal cigar concierge</li>
+         <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-gold"></i> Premium bottle service</li>
+         <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-gold"></i> Custom playlist selection</li>
+        </ul>
+       </div>
+       <div class="tier-featured rounded-sm p-8"><i data-lucide="gem" class="w-6 h-6 text-rosegold mb-4"></i>
+        <h3 class="font-display text-cream text-xl mb-3">Bottle &amp; Celebration Packages</h3>
+        <p class="text-cream/40 text-sm leading-relaxed mb-4">Birthdays, promotions, milestones — we create unforgettable moments with curated packages.</p>
+        <ul class="space-y-2 text-cream/30 text-xs">
+         <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-rosegold"></i> Champagne &amp; spirits packages</li>
+         <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-rosegold"></i> Personalized décor options</li>
+         <li class="flex items-center gap-2"><i data-lucide="check" class="w-3 h-3 text-rosegold"></i> VIP entrance &amp; priority seating</li>
+       </ul>
+       </div>
+      </div>
+      <div id="vip-request" class="gold-border-glow rounded-sm bg-onyx/50 p-6 sm:p-8 mb-16">
+       <div class="text-center mb-8">
+        <div class="flex items-center justify-center gap-3 mb-4">
+         <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Reserve VIP</span>
+         <div class="gold-line"></div>
+        </div>
+        <h2 class="font-display text-3xl text-cream mb-3">Plan Your VIP Event</h2>
+        <p class="text-cream/40 text-sm max-w-xl mx-auto">Send your event details and choose the membership level you are interested in.</p>
+       </div>
+       <form id="vip-page-form" class="space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+         <div><label for="vip-page-name" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Full Name</label><input type="text" id="vip-page-name" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+         <div><label for="vip-page-email" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Email</label><input type="email" id="vip-page-email" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+         <div><label for="vip-page-phone" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Phone Number</label><input type="tel" id="vip-page-phone" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+         <div><label for="vip-page-membership" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Membership Interest</label><select id="vip-page-membership" class="form-input w-full px-4 py-3 rounded-sm text-sm"><option value="Not selected">Choose a membership</option><option value="Silver Membership">Silver Membership</option><option value="Gold Membership">Gold Membership</option><option value="Platinum Membership">Platinum Membership</option></select></div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-5">
+         <div><label for="vip-page-date" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Date of Event</label><input type="date" id="vip-page-date" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+         <div><label for="vip-page-time" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Time</label><input type="time" id="vip-page-time" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+         <div><label for="vip-page-guests" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Number of Guests</label><input type="number" id="vip-page-guests" min="1" class="form-input w-full px-4 py-3 rounded-sm text-sm" required></div>
+        </div>
+        <div><label for="vip-page-description" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Additional Event Information</label><textarea id="vip-page-description" rows="5" class="form-input w-full px-4 py-3 rounded-sm text-sm resize-none" placeholder="Tell us about the occasion, preferred setup, bottle service, music, or anything else we should know." required></textarea></div>
+        <button type="submit" class="btn-gold w-full py-4 text-xs tracking-[0.2em] uppercase font-medium rounded-sm">Send VIP Request</button>
+        <p data-vip-status class="hidden text-center text-cream/45 text-xs"></p>
+       </form>
+      </div>
+      <div class="gold-border-glow rounded-sm p-8 sm:p-12 text-center" style="background:linear-gradient(135deg, rgba(201,168,76,0.03), rgba(92,26,42,0.04));">
+       <h3 class="font-display text-2xl text-cream mb-3">Business &amp; Corporate Events</h3>
+       <p class="text-cream/40 text-sm max-w-xl mx-auto mb-6">Host client meetings, team celebrations, and corporate networking events in a setting that impresses.</p><a href="#vip-request" class="btn-gold px-10 py-3.5 text-xs tracking-[0.2em] uppercase font-medium rounded-sm">Reserve VIP</a>
+      </div>
+     </div>
+    </div>
+   </section><!-- ==================== EVENTS PAGE ==================== -->
+   <section id="page-events" class="page-section">
+    <div class="pt-24 sm:pt-32 pb-20 sm:pb-28">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Entertainment</span>
+        <div class="gold-line"></div>
+       </div>
+       <h1 class="font-display text-4xl sm:text-5xl text-cream mb-4">Events &amp; Experiences</h1>
+       <p class="font-accent text-cream/40 text-lg italic">Curated evenings that elevate the ordinary</p>
+      </div>
+      <div class="space-y-6">
+       <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 sm:p-8 flex flex-col sm:flex-row gap-6">
+        <div class="date-badge rounded-sm p-4 text-center flex-shrink-0 sm:w-24">
+         <div class="font-display text-charcoal text-2xl font-bold">
+          23
+         </div>
+         <div class="text-charcoal/70 text-xs uppercase tracking-wider">
+          May
+         </div>
+        </div>
+        <div>
+         <h3 class="font-display text-cream text-xl mb-2">Grand Opening</h3>
+         <p class="text-cream/40 text-sm mb-3">Celebrate opening night with premium cigars, daiquiris, rare pairings, and premium cocktails. Dress code: Smart elegant.</p>
+         <div class="flex flex-wrap gap-4 text-xs text-cream/30"><span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 8 PM — Late</span> <span class="flex items-center gap-1"><i data-lucide="music" class="w-3 h-3"></i> Live Performance</span> <span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> Open to All</span>
+         </div>
+        </div>
+       </div>
+       <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 sm:p-8 flex flex-col sm:flex-row gap-6">
+        <div class="date-badge rounded-sm p-4 text-center flex-shrink-0 sm:w-24">
+         <div class="font-display text-charcoal text-2xl font-bold">
+          25
+         </div>
+         <div class="text-charcoal/70 text-xs uppercase tracking-wider">
+          Jan
+         </div>
+        </div>
+        <div>
+         <h3 class="font-display text-cream text-xl mb-2">Master Cigar Tasting</h3>
+         <p class="text-cream/40 text-sm mb-3">Guided tasting of premium and rare cigars with our cigar sommelier. Paired with aged spirits. Limited to 20 guests.</p>
+         <div class="flex flex-wrap gap-4 text-xs text-cream/30"><span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 7 PM — 10 PM</span> <span class="flex items-center gap-1"><i data-lucide="award" class="w-3 h-3"></i> Exclusive Tasting</span> <span class="flex items-center gap-1"><i data-lucide="ticket" class="w-3 h-3"></i> Limited Seats</span>
+         </div>
+        </div>
+       </div>
+       <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 sm:p-8 flex flex-col sm:flex-row gap-6">
+        <div class="date-badge rounded-sm p-4 text-center flex-shrink-0 sm:w-24">
+         <div class="font-display text-charcoal text-2xl font-bold">
+          30
+         </div>
+         <div class="text-charcoal/70 text-xs uppercase tracking-wider">
+          Jan
+         </div>
+        </div>
+        <div>
+         <h3 class="font-display text-cream text-xl mb-2">DJ Night &amp; Power Networking</h3>
+         <p class="text-cream/40 text-sm mb-3">Curated beats by guest DJs, flowing cocktails, and a vibrant networking atmosphere for professionals.</p>
+         <div class="flex flex-wrap gap-4 text-xs text-cream/30"><span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 9 PM — 2 AM</span> <span class="flex items-center gap-1"><i data-lucide="disc" class="w-3 h-3"></i> Guest DJ</span> <span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> Networking</span>
+         </div>
+        </div>
+       </div>
+       <div class="gold-border-glow hover-card rounded-sm bg-onyx/50 p-6 sm:p-8 flex flex-col sm:flex-row gap-6">
+        <div class="date-badge rounded-sm p-4 text-center flex-shrink-0 sm:w-24">
+         <div class="font-display text-charcoal text-2xl font-bold">
+          07
+         </div>
+         <div class="text-charcoal/70 text-xs uppercase tracking-wider">
+          Feb
+         </div>
+        </div>
+        <div>
+         <h3 class="font-display text-cream text-xl mb-2">Valentine's Rose Night</h3>
+         <p class="text-cream/40 text-sm mb-3">A romantic evening with rose-infused cocktails, live acoustic sets, and couples' cigar pairing experience.</p>
+         <div class="flex flex-wrap gap-4 text-xs text-cream/30"><span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> 7 PM — Midnight</span> <span class="flex items-center gap-1"><i data-lucide="heart" class="w-3 h-3"></i> Couples Welcome</span> <span class="flex items-center gap-1"><i data-lucide="gift" class="w-3 h-3"></i> Special Packages</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ==================== MEMBERSHIP PAGE ==================== -->
+   <section id="page-membership" class="page-section">
+    <div class="pt-24 sm:pt-32 pb-20 sm:pb-28">
+     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Become a Member</span>
+        <div class="gold-line"></div>
+       </div>
+       <h1 id="membership-title-page" class="font-display text-4xl sm:text-5xl text-cream mb-4">The Rose Reserve Club</h1>
+       <p class="font-accent text-cream/40 text-lg italic max-w-2xl mx-auto">An invitation to exclusivity. Join our inner circle and unlock a world of privileges.</p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-6 mb-16"><!-- Silver -->
+       <div class="gold-border-glow rounded-sm bg-onyx/50 p-8 flex flex-col">
+        <div class="text-center mb-6">
+         <div class="text-cream/40 text-[10px] tracking-[0.3em] uppercase mb-2">
+          Silver
+         </div>
+         <div class="font-display text-3xl text-cream">
+          $50<span class="text-sm text-cream/30">/mo</span>
+         </div>
+        </div>
+        <div class="gold-line-wide mx-auto mb-6"></div>
+        <ul class="space-y-3 text-cream/40 text-sm flex-1">
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold/50 mt-0.5 flex-shrink-0"></i> Priority reservations</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold/50 mt-0.5 flex-shrink-0"></i> 10% off drinks</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold/50 mt-0.5 flex-shrink-0"></i> Monthly cigar tasting</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold/50 mt-0.5 flex-shrink-0"></i> Birthday cigar</li>
+        </ul><button onclick="showMembershipInterest('Silver')" class="btn-outline-gold w-full py-3 text-xs tracking-widest uppercase mt-6 rounded-sm">Select</button>
+       </div><!-- Gold -->
+       <div class="tier-featured rounded-sm p-8 flex flex-col relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gold text-charcoal text-[9px] tracking-widest uppercase font-medium px-4 py-1 rounded-sm">
+         Popular
+        </div>
+        <div class="text-center mb-6">
+         <div class="text-gold text-[10px] tracking-[0.3em] uppercase mb-2">
+          Gold
+         </div>
+         <div class="font-display text-3xl text-cream">
+          $100<span class="text-sm text-cream/30">/mo</span>
+         </div>
+        </div>
+        <div class="gold-line-wide mx-auto mb-6"></div>
+        <ul class="space-y-3 text-cream/40 text-sm flex-1">
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold mt-0.5 flex-shrink-0"></i> All Silver benefits</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold mt-0.5 flex-shrink-0"></i> VIP lounge access</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold mt-0.5 flex-shrink-0"></i> 20% off all services</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold mt-0.5 flex-shrink-0"></i> Exclusive event invites</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-gold mt-0.5 flex-shrink-0"></i> Personal cigar locker</li>
+        </ul><button onclick="showMembershipInterest('Gold')" class="btn-gold w-full py-3 text-xs tracking-widest uppercase mt-6 rounded-sm">Select</button>
+       </div><!-- Platinum -->
+       <div class="gold-border-glow rounded-sm bg-onyx/50 p-8 flex flex-col">
+        <div class="text-center mb-6">
+         <div class="text-rosegold text-[10px] tracking-[0.3em] uppercase mb-2">
+          Platinum
+         </div>
+         <div class="font-display text-3xl text-cream">
+          $200<span class="text-sm text-cream/30">/mo</span>
+         </div>
+        </div>
+        <div class="gold-line-wide mx-auto mb-6"></div>
+        <ul class="space-y-3 text-cream/40 text-sm flex-1">
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-rosegold mt-0.5 flex-shrink-0"></i> All Gold benefits</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-rosegold mt-0.5 flex-shrink-0"></i> Unlimited VIP access</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-rosegold mt-0.5 flex-shrink-0"></i> Complimentary bottle monthly</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-rosegold mt-0.5 flex-shrink-0"></i> Private event hosting</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-rosegold mt-0.5 flex-shrink-0"></i> Guest passes (2/month)</li>
+         <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-rosegold mt-0.5 flex-shrink-0"></i> Annual cigar box gift</li>
+        </ul><button onclick="showMembershipInterest('Platinum')" class="btn-outline-gold w-full py-3 text-xs tracking-widest uppercase mt-6 rounded-sm" style="border-color:#b76e79;color:#b76e79;">Select</button>
+       </div>
+      </div><!-- Membership interest toast -->
+      <div id="membership-toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-gold text-charcoal px-6 py-3 rounded-sm text-sm font-medium opacity-0 transition-all duration-300 pointer-events-none z-50" style="transform:translate(-50%, 20px);">
+       Interest registered! We'll be in touch.
+      </div>
+     </div>
+    </div>
+   </section><!-- ==================== GALLERY PAGE ==================== -->
+   <section id="page-gallery" class="page-section">
+    <div class="pt-24 sm:pt-32 pb-20 sm:pb-28">
+     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Visual Journey</span>
+        <div class="gold-line"></div>
+       </div>
+       <h1 class="font-display text-4xl sm:text-5xl text-cream mb-4">Gallery</h1>
+       <p class="font-accent text-cream/40 text-lg italic">A glimpse into the Rose Reserve experience</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+       <div class="gallery-item aspect-square rounded-sm gold-border-glow" style="background:linear-gradient(135deg, rgba(201,168,76,0.1), rgba(20,20,20,0.9));">
+        <div class="w-full h-full flex flex-col items-center justify-center p-4">
+         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1">
+          <rect x="9" y="4" width="6" height="16" rx="2"></rect><path d="M9 14h6"></path>
+         </svg><span class="text-gold/20 text-xs mt-3 font-display">Cigar Collection</span>
+        </div>
+        <div class="gallery-overlay rounded-sm">
+         <i data-lucide="zoom-in" class="w-6 h-6 text-gold"></i>
+        </div>
+       </div>
+       <div class="gallery-item aspect-square rounded-sm gold-border-glow" style="background:linear-gradient(135deg, rgba(183,110,121,0.12), rgba(20,20,20,0.9));">
+        <div class="w-full h-full flex flex-col items-center justify-center p-4">
+         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(183,110,121,0.3)" stroke-width="1">
+          <path d="M8 21h8M12 21V11M7 8l5 3 5-3M6 5l6 3 6-3"></path>
+         </svg><span class="text-rosegold/20 text-xs mt-3 font-display">Cocktail Bar</span>
+        </div>
+        <div class="gallery-overlay rounded-sm">
+         <i data-lucide="zoom-in" class="w-6 h-6 text-gold"></i>
+        </div>
+       </div>
+       <div class="gallery-item aspect-square rounded-sm gold-border-glow" style="background:linear-gradient(135deg, rgba(45,90,61,0.1), rgba(20,20,20,0.9));">
+        <div class="w-full h-full flex flex-col items-center justify-center p-4"><i data-lucide="sofa" class="w-12 h-12 text-emerald/20"></i> <span class="text-emerald/20 text-xs mt-3 font-display">VIP Lounge</span>
+        </div>
+        <div class="gallery-overlay rounded-sm">
+         <i data-lucide="zoom-in" class="w-6 h-6 text-gold"></i>
+        </div>
+       </div>
+       <div class="gallery-item aspect-square rounded-sm gold-border-glow" style="background:linear-gradient(135deg, rgba(92,26,42,0.12), rgba(20,20,20,0.9));">
+        <div class="w-full h-full flex flex-col items-center justify-center p-4"><i data-lucide="music" class="w-12 h-12 text-burgundy/30"></i> <span class="text-rosegold/20 text-xs mt-3 font-display">Live Music</span>
+        </div>
+        <div class="gallery-overlay rounded-sm">
+         <i data-lucide="zoom-in" class="w-6 h-6 text-gold"></i>
+        </div>
+       </div>
+       <div class="gallery-item aspect-square rounded-sm gold-border-glow" style="background:linear-gradient(135deg, rgba(201,168,76,0.08), rgba(20,20,20,0.9));">
+        <div class="w-full h-full flex flex-col items-center justify-center p-4"><i data-lucide="users" class="w-12 h-12 text-gold/20"></i> <span class="text-gold/20 text-xs mt-3 font-display">Networking</span>
+        </div>
+        <div class="gallery-overlay rounded-sm">
+         <i data-lucide="zoom-in" class="w-6 h-6 text-gold"></i>
+        </div>
+       </div>
+       <div class="gallery-item aspect-square rounded-sm gold-border-glow" style="background:linear-gradient(135deg, rgba(183,110,121,0.08), rgba(201,168,76,0.06), rgba(20,20,20,0.9));">
+        <div class="w-full h-full flex flex-col items-center justify-center p-4"><i data-lucide="sparkles" class="w-12 h-12 text-rosegold/20"></i> <span class="text-gold/20 text-xs mt-3 font-display">Ambiance</span>
+        </div>
+        <div class="gallery-overlay rounded-sm">
+         <i data-lucide="zoom-in" class="w-6 h-6 text-gold"></i>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ==================== RESERVATIONS PAGE ==================== -->
+   <section id="page-reservations" class="page-section">
+    <div class="pt-24 sm:pt-32 pb-20 sm:pb-28">
+     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Book Your Experience</span>
+        <div class="gold-line"></div>
+       </div>
+       <h1 class="font-display text-4xl sm:text-5xl text-cream mb-4">Reservations</h1>
+       <p class="font-accent text-cream/40 text-lg italic">Secure your table at Rose Reserve Lounge</p>
+      </div>
+      <form id="reservation-form" class="space-y-6">
+       <div class="grid sm:grid-cols-2 gap-6">
+        <div><label for="res-name" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Full Name</label> <input type="text" id="res-name" class="form-input w-full px-4 py-3 rounded-sm text-sm" placeholder="Your name" required="">
+        </div>
+        <div><label for="res-email" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Email</label> <input type="email" id="res-email" class="form-input w-full px-4 py-3 rounded-sm text-sm" placeholder="your@email.com" required="">
+        </div>
+       </div>
+       <div class="grid sm:grid-cols-2 gap-6">
+        <div><label for="res-phone" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Phone</label> <input type="tel" id="res-phone" class="form-input w-full px-4 py-3 rounded-sm text-sm" placeholder="662-200-6814">
+        </div>
+        <div><label for="res-guests" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Number of Guests</label> <select id="res-guests" class="form-input w-full px-4 py-3 rounded-sm text-sm"> <option value="1-2">1–2 Guests</option> <option value="3-4">3–4 Guests</option> <option value="5-8">5–8 Guests</option> <option value="9-12">9–12 Guests</option> <option value="12+">12+ (Private Event)</option> </select>
+        </div>
+       </div>
+       <div class="grid sm:grid-cols-2 gap-6">
+        <div><label for="res-date" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Preferred Date</label> <input type="date" id="res-date" class="form-input w-full px-4 py-3 rounded-sm text-sm" required="">
+        </div>
+        <div><label for="res-type" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Reservation Type</label> <select id="res-type" class="form-input w-full px-4 py-3 rounded-sm text-sm"> <option value="standard">Standard Seating</option> <option value="vip">VIP Lounge</option> <option value="private">Private Event</option> <option value="corporate">Corporate Booking</option> </select>
+        </div>
+       </div>
+       <div><label for="res-notes" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Special Requests</label> <textarea id="res-notes" rows="4" class="form-input w-full px-4 py-3 rounded-sm text-sm resize-none" placeholder="Celebrations, special arrangements, dietary needs..."></textarea>
+       </div><button type="submit" class="btn-gold w-full py-4 text-xs tracking-[0.2em] uppercase font-medium rounded-sm">Submit Reservation Request</button>
+      </form>
+      <div id="reservation-success" class="hidden text-center py-12">
+       <div class="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center" style="background:rgba(201,168,76,0.15);"><i data-lucide="check" class="w-8 h-8 text-gold"></i>
+       </div>
+       <h3 class="font-display text-2xl text-cream mb-3">Reservation Submitted</h3>
+       <p class="text-cream/40 text-sm">Thank you! Our concierge team will confirm your booking within 24 hours.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- ==================== CONTACT PAGE ==================== -->
+   <section id="page-contact" class="page-section">
+    <div class="pt-24 sm:pt-32 pb-20 sm:pb-28">
+     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+       <div class="flex items-center justify-center gap-3 mb-4">
+        <div class="gold-line"></div><span class="text-gold/60 text-[10px] tracking-[0.3em] uppercase">Get in Touch</span>
+        <div class="gold-line"></div>
+       </div>
+       <h1 class="font-display text-4xl sm:text-5xl text-cream mb-4">Contact</h1>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12">
+       <div class="space-y-8">
+        <div>
+         <h3 class="font-display text-cream text-lg mb-4">Visit Us</h3>
+         <div class="space-y-4">
+          <div class="flex items-start gap-4">
+           <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(201,168,76,0.1);"><i data-lucide="map-pin" class="w-4 h-4 text-gold"></i>
+           </div>
+           <div>
+            <div class="text-cream/50 text-sm" id="contact-address-display">
+             368 E Oxford St.
+            </div>
+            <div class="text-cream/30 text-xs">
+             Pontotoc, MS 38863
+            </div>
+           </div>
+          </div>
+          <div class="flex items-start gap-4">
+           <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(201,168,76,0.1);"><i data-lucide="phone" class="w-4 h-4 text-gold"></i>
+           </div>
+           <div>
+            <div class="text-cream/50 text-sm" id="contact-phone-display">
+             662-200-6814
+            </div>
+           </div>
+          </div>
+          <div class="flex items-start gap-4">
+           <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(201,168,76,0.1);"><i data-lucide="mail" class="w-4 h-4 text-gold"></i>
+           </div>
+           <div>
+            <div class="text-cream/50 text-sm" id="contact-email-display">
+             rosereservelounge@gmail.com
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div>
+         <h3 class="font-display text-cream text-lg mb-4">Hours</h3>
+         <div class="space-y-2 text-sm">
+          <div class="flex justify-between text-cream/40"><span>Monday – Wednesday</span><span class="text-cream/60">5 PM — 12 AM</span>
+          </div>
+          <div class="flex justify-between text-cream/40"><span>Thursday – Friday</span><span class="text-cream/60">5 PM — 2 AM</span>
+          </div>
+          <div class="flex justify-between text-cream/40"><span>Saturday</span><span class="text-cream/60">4 PM — 2 AM</span>
+          </div>
+          <div class="flex justify-between text-cream/40"><span>Sunday</span><span class="text-cream/60">4 PM — 11 PM</span>
+          </div>
+         </div>
+        </div>
+        <div>
+         <h3 class="font-display text-cream text-lg mb-4">Follow Us</h3>
+         <div class="flex gap-3"><a href="#" class="w-10 h-10 rounded-full flex items-center justify-center gold-border-glow hover:bg-gold/10 transition-colors"> <i data-lucide="instagram" class="w-4 h-4 text-gold"></i> </a> <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center gold-border-glow hover:bg-gold/10 transition-colors"> <i data-lucide="facebook" class="w-4 h-4 text-gold"></i> </a> <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center gold-border-glow hover:bg-gold/10 transition-colors"> <i data-lucide="twitter" class="w-4 h-4 text-gold"></i> </a>
+         </div>
+        </div>
+       </div>
+       <div>
+        <form id="contact-form" class="space-y-5">
+         <div><label for="contact-name" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Name</label> <input type="text" id="contact-name" class="form-input w-full px-4 py-3 rounded-sm text-sm" placeholder="Your name" required="">
+         </div>
+         <div><label for="contact-email-input" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Email</label> <input type="email" id="contact-email-input" class="form-input w-full px-4 py-3 rounded-sm text-sm" placeholder="your@email.com" required="">
+         </div>
+         <div><label for="contact-subject" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Subject</label> <input type="text" id="contact-subject" class="form-input w-full px-4 py-3 rounded-sm text-sm" placeholder="How can we help?">
+         </div>
+         <div><label for="contact-message" class="block text-cream/50 text-xs tracking-wider uppercase mb-2">Message</label> <textarea id="contact-message" rows="5" class="form-input w-full px-4 py-3 rounded-sm text-sm resize-none" placeholder="Your message..." required=""></textarea>
+         </div><button type="submit" class="btn-gold w-full py-3.5 text-xs tracking-[0.2em] uppercase font-medium rounded-sm">Send Message</button>
+        </form>
+        <div id="contact-success" class="hidden text-center py-8"><i data-lucide="check-circle" class="w-10 h-10 text-gold mx-auto mb-3"></i>
+         <p class="text-cream/60 text-sm">Message sent! We'll respond shortly.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ==================== FOOTER ==================== -->
+   <footer class="w-full bg-onyx border-t border-gold/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+      <div>
+       <div class="font-display text-gold tracking-widest text-sm mb-1">
+        ROSE RESERVE
+       </div>
+       <div class="text-[9px] tracking-[0.3em] text-cream/30 uppercase mb-4">
+        Lounge
+       </div>
+       <p class="text-cream/30 text-xs leading-relaxed">Where premium cigars, handcrafted daiquiris, and elevated social culture converge.</p>
+      </div>
+      <div>
+       <h4 class="text-cream/50 text-xs tracking-widest uppercase mb-4">Navigate</h4>
+       <div class="space-y-2"><a href="#about" onclick="navigateTo('about');return false;" class="block text-cream/30 text-xs hover:text-gold transition-colors">About</a> <a href="#cigars" onclick="navigateTo('cigars');return false;" class="block text-cream/30 text-xs hover:text-gold transition-colors">Cigar Menu</a> <a href="#drinks" onclick="navigateTo('drinks');return false;" class="block text-cream/30 text-xs hover:text-gold transition-colors">Drinks</a> <a href="#hookah" onclick="navigateTo('hookah');return false;" class="block text-cream/30 text-xs hover:text-gold transition-colors">Hookah Experience</a> <a href="#events" onclick="navigateTo('events');return false;" class="block text-cream/30 text-xs hover:text-gold transition-colors">Events</a>
+       </div>
+      </div>
+      <div>
+       <h4 class="text-cream/50 text-xs tracking-widest uppercase mb-4">Experience</h4>
+       <div class="space-y-2"><a href="#vip" onclick="navigateTo('vip');return false;" class="block text-cream/30 text-xs hover:text-gold transition-colors">VIP Lounge</a> <a href="#membership" onclick="navigateTo('membership');return false;" class="block text-cream/30 text-xs hover:text-gold transition-colors">Membership</a> <a href="#gallery" onclick="navigateTo('gallery');return false;" class="block text-cream/30 text-xs hover:text-gold transition-colors">Gallery</a> <a href="#reservations" onclick="navigateTo('reservations');return false;" class="block text-cream/30 text-xs hover:text-gold transition-colors">Reservations</a>
+       </div>
+      </div>
+      <div>
+       <h4 class="text-cream/50 text-xs tracking-widest uppercase mb-4">Connect</h4>
+       <div class="space-y-2 text-cream/30 text-xs">
+        <div id="footer-phone">
+         662-200-6814
+        </div>
+        <div id="footer-email">
+         rosereservelounge@gmail.com
+        </div>
+        <div id="footer-address">
+         368 E Oxford St.
+        </div>
+       </div>
+       <div class="flex gap-3 mt-4"><a href="#" class="text-cream/20 hover:text-gold transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a> <a href="#" class="text-cream/20 hover:text-gold transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a> <a href="#" class="text-cream/20 hover:text-gold transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-gold/5 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="text-cream/20 text-[10px] tracking-wider">
+       © 2025 Rose Reserve Lounge. All rights reserved.
+      </div>
+      <div class="text-cream/15 text-[10px] tracking-wider">
+       21+ Only · Dress Code Enforced
+      </div>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // ===== DEFAULT CONFIG =====
+    const defaultConfig = {
+      background_color: '#0a0a0a',
+      surface_color: '#141414',
+      text_color: '#f5efe6',
+      primary_action_color: '#c9a84c',
+      secondary_action_color: '#b76e79',
+      font_family: 'Playfair Display',
+      font_size: 16,
+      hero_headline: 'Luxury Cigar & Daiquiri Lounge Experience',
+      hero_subheadline: 'Where premium cigars, handcrafted daiquiris, and elevated social culture meet.',
+      about_title: 'Welcome to Rose Reserve',
+      about_text: 'Nestled in the heart of the city, Rose Reserve Lounge is a sanctuary for those who appreciate the finer things. Our sophisticated cigar and daiquiri lounge offers an unparalleled experience where professionals, enthusiasts, and social guests converge in an atmosphere of refined elegance.',
+      membership_title: 'The Rose Reserve Club',
+      contact_address: '368 E Oxford St., Pontotoc, MS 38863',
+      contact_phone: '662-200-6814',
+      contact_email: 'rosereservelounge@gmail.com'
+    };
+
+    // ===== NAVIGATION =====
+    let currentPage = 'home';
+
+    function navigateTo(page, updateHash = true) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('page-' + page);
+      if (target) {
+        target.classList.add('active');
+        currentPage = page;
+        const wrapper = document.getElementById('app-wrapper');
+        if (wrapper) {
+          wrapper.scrollTop = 0;
+        }
+        window.scrollTo(0, 0);
+
+        if (updateHash && window.location.hash !== '#' + page) {
+          history.pushState(null, '', '#' + page);
+        }
+
+        // Update nav active states
+        document.querySelectorAll('[data-nav]').forEach(l => {
+          l.classList.toggle('active-link', l.dataset.nav === page);
+          l.classList.toggle('text-gold', l.dataset.nav === page);
+        });
+      }
+    }
+
+    function navigateFromHash() {
+      const page = window.location.hash.replace('#', '') || 'home';
+      if (document.getElementById('page-' + page)) {
+        navigateTo(page, false);
+      }
+    }
+
+    document.addEventListener('click', function(e) {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+
+      const page = link.getAttribute('href').replace('#', '');
+      if (!document.getElementById('page-' + page)) return;
+
+      e.preventDefault();
+      navigateTo(page);
+    });
+
+    window.addEventListener('hashchange', navigateFromHash);
+    navigateFromHash();
+
+    function toggleMobile() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+
+    const businessEmail = 'rosereservelounge@gmail.com';
+
+    function openVipModal() {
+      const modal = document.getElementById('vip-modal');
+      const firstField = document.getElementById('vip-name');
+      if (!modal) return;
+
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (firstField) firstField.focus();
+    }
+
+    function closeVipModal() {
+      const modal = document.getElementById('vip-modal');
+      if (!modal) return;
+
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    // ===== FORMS =====
+    const vipModal = document.getElementById('vip-modal');
+    const vipModalClose = document.getElementById('vip-modal-close');
+    const vipEventForm = document.getElementById('vip-event-form');
+    const vipPageForm = document.getElementById('vip-page-form');
+
+    if (vipModalClose) {
+      vipModalClose.addEventListener('click', closeVipModal);
+    }
+
+    if (vipModal) {
+      vipModal.addEventListener('click', function(e) {
+        if (e.target === vipModal) {
+          closeVipModal();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && vipModal && !vipModal.hidden) {
+        closeVipModal();
+      }
+    });
+
+    function sendVipRequest(details, form, status) {
+      const subject = 'VIP Event Request - Rose Reserve Lounge';
+      const body = [
+          'VIP Event Request',
+          '',
+          'Name: ' + details.name,
+          'Phone Number: ' + details.phone,
+          'Email Address: ' + details.email,
+          'Membership Interest: ' + details.membership,
+          'Date of Event: ' + details.date,
+          'How Many People: ' + details.people,
+          'Time: ' + details.time,
+          '',
+          'Description of Event:',
+          details.description
+      ].join('\n');
+
+      if (status) {
+        status.textContent = 'Sending your VIP request...';
+        status.classList.remove('hidden');
+      }
+
+      fetch('vip-request.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(details)
+      })
+        .then(function(response) {
+          if (!response.ok) throw new Error('Server email failed.');
+          return response.json();
+        })
+        .then(function() {
+          if (status) {
+            status.textContent = 'Your VIP request has been sent.';
+          }
+          form.reset();
+        })
+        .catch(function() {
+          window.location.href = 'mailto:' + businessEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          if (status) {
+            status.textContent = 'Your email app should open with the VIP request ready to send.';
+          }
+        });
+    }
+
+    if (vipEventForm) {
+      vipEventForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        sendVipRequest({
+          name: document.getElementById('vip-name').value.trim(),
+          phone: document.getElementById('vip-phone').value.trim(),
+          email: document.getElementById('vip-email').value.trim(),
+          membership: document.getElementById('vip-membership').value,
+          date: document.getElementById('vip-date').value,
+          people: document.getElementById('vip-guests').value,
+          time: document.getElementById('vip-time').value,
+          description: document.getElementById('vip-description').value.trim()
+        }, vipEventForm, document.getElementById('vip-form-status'));
+      });
+    }
+
+    if (vipPageForm) {
+      vipPageForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        sendVipRequest({
+          name: document.getElementById('vip-page-name').value.trim(),
+          phone: document.getElementById('vip-page-phone').value.trim(),
+          email: document.getElementById('vip-page-email').value.trim(),
+          membership: document.getElementById('vip-page-membership').value,
+          date: document.getElementById('vip-page-date').value,
+          people: document.getElementById('vip-page-guests').value,
+          time: document.getElementById('vip-page-time').value,
+          description: document.getElementById('vip-page-description').value.trim()
+        }, vipPageForm, vipPageForm.querySelector('[data-vip-status]'));
+      });
+    }
+
+    document.getElementById('reservation-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('reservation-success').classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('contact-success').classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    // ===== MEMBERSHIP TOAST =====
+    function showMembershipInterest(tier) {
+      const toast = document.getElementById('membership-toast');
+      toast.textContent = `${tier} membership interest registered! Our team will contact you soon.`;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translate(-50%, 0)';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, 20px)';
+      }, 3000);
+    }
+
+    // ===== ELEMENT SDK =====
+    function applyConfig(config) {
+      const bg = config.background_color || defaultConfig.background_color;
+      const surface = config.surface_color || defaultConfig.surface_color;
+      const text = config.text_color || defaultConfig.text_color;
+      const primary = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+
+      // Background
+      document.body.style.backgroundColor = bg;
+      document.querySelectorAll('.bg-charcoal').forEach(el => el.style.backgroundColor = bg);
+      document.querySelectorAll('.bg-onyx, .bg-onyx\\/50').forEach(el => el.style.backgroundColor = surface);
+
+      // Text color
+      document.querySelectorAll('h1, h2, h3').forEach(el => {
+        if (!el.classList.contains('text-gold') && !el.classList.contains('text-rosegold')) {
+          el.style.color = text;
+        }
+      });
+
+      // Gold accents → primary
+      document.querySelectorAll('.text-gold').forEach(el => el.style.color = primary);
+      document.querySelectorAll('.btn-gold').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${primary}, ${primary}dd)`;
+      });
+      document.querySelectorAll('.btn-outline-gold').forEach(el => {
+        el.style.borderColor = primary;
+        el.style.color = primary;
+      });
+      document.querySelectorAll('.gold-line, .gold-line-wide').forEach(el => {
+        el.style.background = `linear-gradient(90deg, transparent, ${primary}, transparent)`;
+      });
+      document.querySelectorAll('.diamond').forEach(el => {
+        if (!el.style.background || el.style.background.includes('c9a84c')) el.style.background = primary;
+      });
+
+      // Rose gold → secondary
+      document.querySelectorAll('.text-rosegold').forEach(el => el.style.color = secondary);
+
+      // Font
+      const baseFontStack = 'serif';
+      const bodyStack = 'Outfit, sans-serif';
+      document.querySelectorAll('.font-display').forEach(el => {
+        el.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      });
+      document.querySelectorAll('.font-body, body').forEach(el => {
+        el.style.fontFamily = bodyStack;
+      });
+
+      // Font size scaling
+      document.querySelectorAll('p, span:not(.diamond)').forEach(el => {
+        // Skip elements with explicit small sizing
+        if (el.closest('.date-badge') || el.closest('nav')) return;
+      });
+
+      // Text content
+      const heroH = document.getElementById('hero-headline');
+      if (heroH) heroH.innerHTML = (config.hero_headline || defaultConfig.hero_headline).replace('Lounge Experience', '<br>Lounge Experience').replace('Daiquiri ', 'Daiquiri<br>');
+
+      const heroS = document.getElementById('hero-subheadline');
+      if (heroS) heroS.textContent = config.hero_subheadline || defaultConfig.hero_subheadline;
+
+      const aboutTH = document.getElementById('about-title-home');
+      if (aboutTH) aboutTH.innerHTML = (config.about_title || defaultConfig.about_title).replace('Rose Reserve', '<br>Rose Reserve');
+
+      const aboutTx = document.getElementById('about-text-home');
+      if (aboutTx) aboutTx.textContent = config.about_text || defaultConfig.about_text;
+
+      const memTH = document.getElementById('membership-title-home');
+      if (memTH) memTH.textContent = config.membership_title || defaultConfig.membership_title;
+
+      const memTP = document.getElementById('membership-title-page');
+      if (memTP) memTP.textContent = config.membership_title || defaultConfig.membership_title;
+
+      const cAddr = document.getElementById('contact-address-display');
+      if (cAddr) cAddr.textContent = config.contact_address || defaultConfig.contact_address;
+
+      const cPhone = document.getElementById('contact-phone-display');
+      if (cPhone) cPhone.textContent = config.contact_phone || defaultConfig.contact_phone;
+
+      const cEmail = document.getElementById('contact-email-display');
+      if (cEmail) cEmail.textContent = config.contact_email || defaultConfig.contact_email;
+
+      const fPhone = document.getElementById('footer-phone');
+      if (fPhone) fPhone.textContent = config.contact_phone || defaultConfig.contact_phone;
+
+      const fEmail = document.getElementById('footer-email');
+      if (fEmail) fEmail.textContent = config.contact_email || defaultConfig.contact_email;
+
+      const fAddr = document.getElementById('footer-address');
+      if (fAddr) fAddr.textContent = (config.contact_address || defaultConfig.contact_address).split(',')[0];
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfig(config);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_headline', config.hero_headline || defaultConfig.hero_headline],
+          ['hero_subheadline', config.hero_subheadline || defaultConfig.hero_subheadline],
+          ['about_title', config.about_title || defaultConfig.about_title],
+          ['about_text', config.about_text || defaultConfig.about_text],
+          ['membership_title', config.membership_title || defaultConfig.membership_title],
+          ['contact_address', config.contact_address || defaultConfig.contact_address],
+          ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+          ['contact_email', config.contact_email || defaultConfig.contact_email]
+        ])
+      });
+    }
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dd7397031a1b002',t:'MTc3MzcwMDQ1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><p></p><p>
+
+    }
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+  
+ </p><p></p><script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dd7397031a1b002',t:'MTc3MzcwMDQ1Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>

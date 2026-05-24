@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rose Reserve Lounge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #000;
+      font-family: "Outfit", Arial, sans-serif;
+    }
+
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+
+    #intro-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+
+    #intro-dark-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0, 0, 0, .08), rgba(0, 0, 0, .76)),
+        linear-gradient(to bottom, rgba(0, 0, 0, .22), rgba(0, 0, 0, .86));
+      pointer-events: none;
+    }
+
+    #intro-content {
+      position: relative;
+      z-index: 2;
+      width: min(88vw, 520px);
+      padding: 24px;
+      text-align: center;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+
+    #intro-content.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #intro-content img {
+      display: block;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto 30px;
+      filter: drop-shadow(0 18px 50px rgba(0, 0, 0, .82));
+    }
+
+    #experienceBtn {
+      min-height: 56px;
+      padding: 0 38px;
+      border: 0;
+      border-radius: 4px;
+      color: #fff;
+      background: linear-gradient(135deg, #c9a84c, #b76e79);
+      box-shadow: 0 10px 35px rgba(201, 168, 76, .25);
+      cursor: pointer;
+      font: 700 13px/1 "Outfit", Arial, sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    #intro-skip {
+      position: absolute;
+      right: 24px;
+      bottom: 22px;
+      z-index: 3;
+      border: 0;
+      color: rgba(245, 239, 230, .62);
+      background: transparent;
+      cursor: pointer;
+      font: 500 11px/1 "Outfit", Arial, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 520px) {
+      #intro-content {
+        width: 94vw;
+      }
+
+      #experienceBtn {
+        width: min(100%, 330px);
+        padding: 0 22px;
+        letter-spacing: .16em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="intro-screen" aria-label="Rose Reserve intro">
+    <video id="intro-video" playsinline preload="auto">
+      <source src="rose_reserve_assets/rose-reserve-intro.mp4" type="video/mp4">
+      <source src="rose_reserve_assets/rose-reserve-intro.mov" type="video/quicktime">
+    </video>
+    <div id="intro-dark-overlay"></div>
+    <div id="intro-content">
+      <img src="Images/transparentlogo.png" alt="Rose Reserve Lounge Logo">
+      <button id="experienceBtn" type="button">Enter Experience</button>
+    </div>
+    <button id="intro-skip" type="button">Skip Intro</button>
+  </main>
+
+  <script>
+    function goToHomepage() {
+      window.location.href = "home.html";
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const video = document.getElementById("intro-video");
+      const content = document.getElementById("intro-content");
+      const button = document.getElementById("experienceBtn");
+      const skipBtn = document.getElementById("intro-skip");
+
+      if (skipBtn) {
+        skipBtn.addEventListener("click", goToHomepage);
+      }
+
+      if (button && video) {
+        button.addEventListener("click", function () {
+          content.classList.add("is-hidden");
+          video.pause();
+          video.currentTime = 0;
+          video.muted = false;
+          video.volume = 1;
+          video.load();
+
+          const playPromise = video.play();
+
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(function () {
+              content.classList.remove("is-hidden");
+            });
+          }
+        });
+      }
+
+      if (video) {
+        video.addEventListener("ended", goToHomepage);
+
+        video.addEventListener("error", function () {
+          console.error("Intro video failed to load.", video.currentSrc || "No video source selected.");
+          if (content) {
+            content.classList.remove("is-hidden");
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
