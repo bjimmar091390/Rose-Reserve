@@ -1,0 +1,4 @@
+Rose Reserve Lounge is a fully custom luxury hospitality website built from scratch for a real business. The site delivers an immersive brand experience starting with a full-screen cinematic video intro, followed by a rich single-page application with 11 navigable sections.
+Key features include a complete drinks and hookah menu updated from the real physical menu, a VIP event reservation form that sends email via PHP, a three-tier membership system, events calendar, gallery, and full contact/reservations pages — all styled in a dark gold luxury aesthetic using Tailwind CSS.
+Deployed to GoDaddy shared hosting with a custom domain. Intro video optimised for cross-browser compatibility including Chrome on Android using H.264/AAC encoding via ffmpeg.
+Tech Stack: HTML5  ·  Tailwind CSS  ·  Vanilla JavaScript  ·  PHP  ·  Python  ·  ffmpeg  ·  GoDaddy cPanel
